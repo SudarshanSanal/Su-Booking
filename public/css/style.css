@@ -1,0 +1,125 @@
+body{
+    font-family: "plus Jakarta Sans", sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navbar Styles */
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+.container{
+    flex : 1;
+}
+
+
+.fa-compass{
+    font-size: 2rem;
+    color: #fe424d;
+}
+
+
+
+.nav-link{
+    color: #222222 !important;
+
+}
+/*Fotter Styles*/
+
+.f-info-links a{
+    text-decoration: none;
+    color: #222222;
+}
+
+.f-info-links a:hover{
+    text-decoration: underline;
+}
+.f-info-links,
+.f-info-socials,
+.f-info-brand{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.f-info-socials i{
+    font-size: 1.2rem;
+    margin-right: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.f-info {
+    text-align: center;
+    height: 8rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: space-evenly;
+}
+
+/* cards styles */
+.listing-card{
+    border : none !important;
+    margin-bottom: 2rem;
+}
+.card-img-top{
+    border-radius: 1rem !important;
+    width : 100%;
+    object-fit: cover !important;
+}
+.card-body{
+    padding: 0 !important;
+}
+.card-text{
+    font-weight: 400;
+}
+.listing-link{
+    text-decoration: none;
+}
+
+/*card hover effect*/
+.card-img-overlay{
+    opacity : 0;
+}
+
+.card-img-overlay:hover{
+    background-color: white;
+    opacity : 0.2;
+}
+
+/*new styles*/
+.add-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+.show-img {
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.btns {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.btns form {
+  margin: 0;
+}
+.show-card{
+    margin: auto;
+}
+.card-body{
+    text-align: left;
+}
+#map {
+    height: 300px;
+    width: 800px;
+}
