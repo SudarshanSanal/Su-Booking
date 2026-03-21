@@ -7,11 +7,13 @@ body{
 
 /* Navbar Styles */
 .navbar{
-    height: 5rem;
+    height: auto;
     background-color: white;
+    padding: 0.5rem 0;
 }
 .container{
     flex : 1;
+    padding: 0 1rem;
 }
 
 
@@ -24,7 +26,7 @@ body{
 
 .nav-link{
     color: #222222 !important;
-
+    font-size: 0.95rem;
 }
 /*Fotter Styles*/
 
@@ -54,12 +56,14 @@ body{
 
 .f-info {
     text-align: center;
-    height: 8rem;
+    min-height: 8rem;
     background-color: #ebebeb;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: space-evenly;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
 }
 
 /* cards styles */
@@ -102,12 +106,15 @@ body{
   height: 250px;
   object-fit: cover;
   border-radius: 12px;
+  width: 100%;
 }
 
 .btns {
   display: flex;
   justify-content: center;
   gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
 }
 
 .btns form {
@@ -121,5 +128,155 @@ body{
 }
 #map {
     height: 300px;
-    width: 800px;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.5rem;
+    }
+
+    .container {
+        padding: 0 0.5rem;
+    }
+
+    .fa-compass {
+        font-size: 1.5rem;
+    }
+
+    .nav-link {
+        font-size: 0.85rem;
+        padding: 0.25rem 0.5rem !important;
+    }
+
+    .search-input {
+        max-width: 150px;
+        font-size: 0.85rem;
+    }
+
+    .btn-search {
+        font-size: 0.85rem;
+        padding: 0.25rem 0.5rem !important;
+    }
+
+    .f-info {
+        min-height: auto;
+        padding: 0.75rem;
+    }
+
+    .f-info-socials,
+    .f-info-links,
+    .f-info-brand {
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+
+    .listing-card {
+        margin-bottom: 1.5rem;
+    }
+
+    .card-img-top {
+        height: 15rem !important;
+    }
+
+    #filters {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filter {
+        margin-right: 0;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .filter p {
+        margin: 0;
+    }
+
+    .tax-toggle {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .show-img {
+        height: 200px;
+    }
+
+    #map {
+        height: 250px;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        margin-right: 0.5rem;
+    }
+
+    .nav-link {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.3rem !important;
+    }
+
+    .search-input {
+        max-width: 120px;
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem !important;
+    }
+
+    .btn-search {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.4rem !important;
+    }
+
+    .btn-search i {
+        margin-right: 0.25rem;
+    }
+
+    .card-text {
+        font-size: 0.9rem;
+    }
+
+    .show-img {
+        height: 180px;
+    }
+
+    .btns {
+        gap: 10px;
+    }
+
+    .btns .btn {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .filter {
+        font-size: 0.85rem;
+    }
+
+    .filter i {
+        font-size: 1.5rem;
+    }
+
+    #map {
+        height: 200px;
+    }
+
+    .col-5 {
+        max-width: 100%;
+        flex-basis: 100%;
+    }
+
+    .row-cols-md-2 > * {
+        flex: 0 0 100%;
+    }
+
+    .row-cols-lg-3 > * {
+        flex: 0 0 100%;
+    }
 }
