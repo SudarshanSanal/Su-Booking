@@ -10,6 +10,7 @@
     margin-right: 2rem;
     margin-top: 2rem;
     opacity: 0.7;
+    transition: all 0.3s ease;
   }
   .filter:hover{
       opacity: 1;
@@ -33,6 +34,82 @@
     align-items: center;
   }
 
+  @media (max-width: 768px) {
+    #filters {
+      justify-content: center;
+      padding: 0 0.5rem;
+    }
+    
+    .filter {
+      margin-right: 1.5rem;
+      margin-top: 1rem;
+    }
+    
+    .filter p {
+      font-size: 0.75rem;
+    }
+    
+    .filter div i {
+      font-size: 1.25rem;
+    }
+    
+    .tax-toggle {
+      margin-left: 0.5rem;
+      padding: 0.75rem;
+      height: auto;
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    #filters {
+      flex-direction: row;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 0.5rem;
+      padding-bottom: 1rem;
+    }
+    
+    .filter {
+      margin-right: 0;
+      margin-top: 0.5rem;
+      flex-shrink: 0;
+      min-width: 60px;
+    }
+    
+    .filter p {
+      font-size: 0.65rem;
+      margin: 0.25rem 0;
+    }
+    
+    .filter div i {
+      font-size: 1rem;
+    }
+    
+    .tax-toggle {
+      width: 100%;
+      margin-left: 0;
+      margin-top: 1rem;
+      padding: 0.75rem;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .filter p {
+      font-size: 0.6rem;
+    }
+    
+    .filter div i {
+      font-size: 0.9rem;
+    }
+    
+    #filters {
+      gap: 0.3rem;
+      padding: 0.25rem;
+    }
+  }
 </style>
 <div id="filters">
 

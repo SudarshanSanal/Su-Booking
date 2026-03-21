@@ -1,14 +1,173 @@
 <% layout("/layouts/boilerplate") %>
 
+<style>
+  .listing-form-container {
+    margin: 2rem 0;
+  }
+
+  .listing-form {
+    background: #f8f9fa;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .listing-form h3 {
+    margin-bottom: 1.5rem;
+    color: #222222;
+  }
+
+  .form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    padding: 0.75rem;
+  }
+
+  .form-control:focus, .form-select:focus {
+    border-color: #fe424d;
+    box-shadow: 0 0 0 0.2rem rgba(254, 66, 77, 0.25);
+  }
+
+  .form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+
+  .btn-dark {
+    background-color: #222222;
+    border-color: #222222;
+    font-weight: 600;
+  }
+
+  .btn-dark:hover {
+    background-color: #000000;
+    border-color: #000000;
+  }
+
+  .btn.add-btn {
+    background-color: #fe424d !important;
+    border-color: #fe424d !important;
+  }
+
+  .btn.add-btn:hover {
+    background-color: #e63a41 !important;
+    border-color: #e63a41 !important;
+  }
+
+  .original-image-section {
+    margin: 1.5rem 0;
+  }
+
+  .original-image-section img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .row > [class*="col-"] {
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .listing-form {
+      padding: 1.5rem;
+    }
+
+    .listing-form h3 {
+      font-size: 1.5rem;
+    }
+
+    .row {
+      margin-right: 0;
+      margin-left: 0;
+    }
+
+    .row > [class*="col-"] {
+      padding-right: 0.5rem;
+      padding-left: 0.5rem;
+    }
+
+    .original-image-section img {
+      max-width: 80%;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .listing-form-container {
+      margin: 1rem 0;
+    }
+
+    .listing-form {
+      padding: 1rem;
+      margin: 0 0.5rem;
+    }
+
+    .listing-form h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .mb-3 {
+      margin-bottom: 0.75rem !important;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .form-control, .form-select {
+      font-size: 0.9rem;
+      padding: 0.5rem;
+    }
+
+    .row > [class*="col-"] {
+      width: 100% !important;
+      padding-right: 0 !important;
+      padding-left: 0 !important;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.6rem;
+    }
+
+    .original-image-section img {
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .listing-form {
+      padding: 0.75rem;
+    }
+
+    .listing-form h3 {
+      font-size: 1.1rem;
+    }
+
+    .form-label {
+      font-size: 0.85rem;
+    }
+
+    .form-control, .form-select {
+      font-size: 0.85rem;
+      padding: 0.4rem;
+    }
+  }
+</style>
+
 <% if(listing) { %>
 
-<div class="row">
-  <div class="col-8 offset-2">
+<div class="row listing-form-container">
+  <div class="col-12 col-sm-10 col-md-8 col-lg-8 offset-0 offset-sm-1 offset-md-2 offset-lg-2">
     <h3>Edit your listing</h3>
 
     <form method="POST" 
     action="/listings/<%= listing._id %>?_method=PUT"
-    novalidate class="needs-validation"
+    novalidate class="needs-validation listing-form"
     enctype="multipart/form-data">
 
       <div class="mb-3">
@@ -20,10 +179,10 @@
         <label class="form-label">Description:</label>
         <textarea name="listing[description]" class="form-control"><%= listing.description %></textarea>
       </div>
-      Original Listing Image
-      <div class="mb-3">
-           
-        <img src="<%= originalImageUrl %>">
+
+      <div class="original-image-section">
+        <label class="form-label">Original Listing Image</label>
+        <img src="<%= originalImageUrl %>" alt="Current listing image">
       </div>
 
       <div class="mb-3">
@@ -36,12 +195,12 @@
       </div>
 
       <div class="row">
-        <div class="mb-3 col-md-4">
+        <div class="mb-3 col-12 col-md-4">
           <label class="form-label">Price:</label>
           <input name="listing[price]" value="<%= listing.price %>" type="number" class="form-control" required>
         </div>
 
-        <div class="mb-3 col-md-8">
+        <div class="mb-3 col-12 col-md-8">
           <label class="form-label">Country:</label>
           <input name="listing[country]" value="<%= listing.country %>" type="text" class="form-control" required>
         </div>
@@ -52,7 +211,7 @@
         <input name="listing[location]" value="<%= listing.location %>" type="text" class="form-control" required>
       </div>
 
-      <button class="btn btn-dark add-btn mt-3">Edit</button>
+      <button class="btn btn-dark add-btn mt-3 w-100">Edit</button>
     </form>
   </div>
 </div>
